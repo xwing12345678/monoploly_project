@@ -35,10 +35,12 @@ def switch_player(player_list:list,current_player:dict)->current_player:
             break
     return new_current_player
 
-    
-        
 
-    
-
+def bankrupt_player(bankrupt_player:dict,player_list:list[dict]):
+    for player in player_list:
+        if player['player_number'] == bankrupt_player['player_number']:
+            player_list.pop(player)
+            break
+    return bankrupt_player
 
 
