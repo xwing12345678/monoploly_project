@@ -11,6 +11,12 @@ def roll_dice(board)->int:
     print(f'Dice: {die1} + {die2} = {total} | Landed on: {board["name"]}')
     return total
 
+def get_new_position(player_position:int,roll:int):
+    position_total = player_position+roll
+    if position_total>24:
+        position_total -=24
+    return new_position
+
 
     
 
