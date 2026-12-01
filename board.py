@@ -46,3 +46,4 @@ board = [
 {"name": "Tel Aviv-Yafo", "type": "property", "price": 350, "rent": 90, "owner": None},
 
 {"name": "Jerusalem", "type": "property", "price": 400, "rent": 100, "owner": None},]
+
