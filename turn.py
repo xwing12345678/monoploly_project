@@ -20,6 +20,9 @@ def get_new_position(player_position:int,roll:int):
 def move_player(player:dict,new_position:int):
     player['position'] = new_position
 
+def display_balances(player1, player2):
+    print(f'Balances: {player1['name']} {player1['ballance']} NIS | {player1['name']} {player1['ballance']} NIS')
+    
 
     
 
