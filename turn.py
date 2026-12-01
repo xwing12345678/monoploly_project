@@ -4,6 +4,13 @@ def prompt_enter(player):
     print(f"{player['name']}'s turn | Balance: {player['ballance']} NIS")
     catch = input('Press Enter to roll')
 
+def roll_dice(board)->int:
+    die1 = randint(1,6)
+    die2 = randint(1,6)
+    total = die1+die2
+    print(f'Dice: {die1} + {die2} = {total} | Landed on: {board["name"]}')
+    return total
+
 
     
 
