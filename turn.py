@@ -23,6 +23,20 @@ def move_player(player:dict,new_position:int):
 def display_balances(player1, player2):
     print(f'Balances: {player1['name']} {player1['ballance']} NIS | {player1['name']} {player1['ballance']} NIS')
     
+def switch_player(player_list:list,current_player:dict)->current_player:
+    player_count = len(player_list)
+    current_player_number = current_player['player_number']
+    if current_player_number == player_count:
+        new_current_player = player_list[0]
+        return new_current_player
+    for index,player in enumerate(player_list):
+        if player['player_number'] == current_player_number:
+            new_current_player = player_list[index+1]
+            break
+    return new_current_player
+
+    
+        
 
     
 
