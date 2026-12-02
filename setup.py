@@ -1,4 +1,4 @@
-from validations import is_non_empty_string,is_identical_player
+from validations import is_non_empty_string
 from board import board
 
 def create_player(player_number:int)->dict:
