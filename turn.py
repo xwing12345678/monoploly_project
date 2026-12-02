@@ -24,6 +24,7 @@ def display_balances(player_list:list[dict]):
         name = player['name']
         balances += f'{name} {ballance} NIS |' 
     print(balances)
+    print("")
     
 def switch_player(player_list:list,current_player:dict)->current_player:
     player_count = len(player_list)
