@@ -3,8 +3,13 @@ def has_enough_money(ballance,expense)->bool:
         return False
     return True
 
-def passed_start(player,new_position):
+def passed_start(player:dict,new_position:int)->bool:
     if not (player['position']<new_position):
+        return False
+    return True
+
+def passed_start_handler(player:dict,new_position:int)->None:
+    if not passed_start(player,new_position):
         return None
     player['ballance'] += 200
     print(f'{player['name']}passed start, collect 200 NIS!')
@@ -37,3 +42,14 @@ def pay_rent(renter:dict,owner:dict,rent:int|float):
     owner['ballance'] += rent
     print(f'{renter} paid {owner} {sum} NIS in rent.')
 
+def get_location_by_location_id(id:int,board:list[dict])->dict:
+    return board[id]
+
+def handle_landing(player:dict, board:dict[list],player_list:list[dict],new_location_id:int):
+    new_location = get_location_by_location_id(new_location_id,board)
+    passed_start_handler(player,new_location_id)
+    
+
+
+    
+    
