@@ -1,5 +1,5 @@
 from random import randint
-
+from money_and_property_logic import handle_landing
 def prompt_enter(player):
     print(f"{player['name']}'s turn | Balance: {player['ballance']} NIS")
     catch = input('Press Enter to roll')
@@ -17,7 +17,6 @@ def get_new_position(player_position:int,roll:int):
         position_total -=24
     return new_position
 
-
 def display_balances(player1, player2):
     print(f'Balances: {player1['name']} {player1['ballance']} NIS | {player1['name']} {player1['ballance']} NIS')
     
@@ -33,7 +32,12 @@ def switch_player(player_list:list,current_player:dict)->current_player:
             break
     return new_current_player
 
-
+def play_turn(current_player:dict,board:list[dict],player_list:list[dict]):
+    prompt_enter(current_player)
+    roll = roll_dice(board)
+    player_position = player['position']
+    new_position = get_new_position(player_position,roll)
+    
 
 
 
