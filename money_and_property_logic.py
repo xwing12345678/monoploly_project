@@ -62,7 +62,33 @@ def bankrupt_player(bankrupt_player:dict,player_list:list[dict]):
             break
     return bankrupt_player
 
-
+def handle_landing(player:dict, board:dict[list],player_list:list[dict],new_location_id:int):
+    new_location = get_location_by_location_id(new_location_id,board)
+    passed_start_handler(player,new_location_id)
+    new_location_type = new_location["type"]
+    move_player(player,new_location)
+    player_number = player['player_number']
+    if new_location_type == 'parking':
+        return None
+    if new_location_type == 'tax':
+        pay_tax(player,board)
+        return None
+    if new_location_type == 'property':
+        if property_unowned(board,new_location_id):
+            buy_property_handler(player,board)
+            return None
+        if owned_by_player(player_number,new_location_id,board):
+            return None
+        rent = new_location['rent']
+        property_owner_number = new_location['owner']
+        owner = get_player_by_player_number(property_owner_number)
+        if not has_enough_money(player,rent):
+            bankrupt_player(player,player_list)
+            return None
+        pay_rent(player,owner,rent)
+        return None
+    
+    return None
 
 
 
