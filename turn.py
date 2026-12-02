@@ -17,8 +17,6 @@ def get_new_position(player_position:int,roll:int):
         position_total -=24
     return new_position
 
-def move_player(player:dict,new_position:int):
-    player['position'] = new_position
 
 def display_balances(player1, player2):
     print(f'Balances: {player1['name']} {player1['ballance']} NIS | {player1['name']} {player1['ballance']} NIS')
@@ -35,12 +33,7 @@ def switch_player(player_list:list,current_player:dict)->current_player:
             break
     return new_current_player
 
-def bankrupt_player(bankrupt_player:dict,player_list:list[dict]):
-    for player in player_list:
-        if player['player_number'] == bankrupt_player['player_number']:
-            player_list.pop(player)
-            break
-    return bankrupt_player
+
 
 
 
