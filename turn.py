@@ -17,8 +17,13 @@ def get_new_position(player_position:int,roll:int):
         position_total -=24
     return new_position
 
-def display_balances(player1, player2):
-    print(f'Balances: {player1['name']} {player1['ballance']} NIS | {player1['name']} {player1['ballance']} NIS')
+def display_balances(player_list:list[dict]):
+    balances = f'Balances: '
+    for player in player_list:
+        ballance = player['ballance']
+        name = player['name']
+        balances + f'{name} {ballance} NIS |' 
+    print(balances)
     
 def switch_player(player_list:list,current_player:dict)->current_player:
     player_count = len(player_list)
@@ -37,7 +42,10 @@ def play_turn(current_player:dict,board:list[dict],player_list:list[dict]):
     roll = roll_dice(board)
     player_position = player['position']
     new_position = get_new_position(player_position,roll)
-    
+    handle_landing(current_player,board,player_list)
+    display_balances(player_list)
+    return None
+
 
 
 
