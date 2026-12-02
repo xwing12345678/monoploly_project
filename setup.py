@@ -11,6 +11,7 @@ def create_player(player_number:int)->dict:
             print('Error, name cannot be empty!')
             continue
         return {'name':name,'ballance':starting_ballance,'player_number':player_number,'position':0}
+        
 
 
 

@@ -10,7 +10,7 @@ def has_enough_money(ballance,expense)->bool:
     return True
 
 def passed_start(player:dict,new_position:int)->bool:
-    if not (player['position']<new_position):
+    if not (player['position']>new_position):
         return False
     return True
 
@@ -18,7 +18,7 @@ def passed_start_handler(player:dict,new_position:int)->None:
     if not passed_start(player,new_position):
         return None
     player['ballance'] += 200
-    print(f'{player['name']}passed start, collect 200 NIS!')
+    print(f'{player['name']} passed start, collect 200 NIS!')
     return None
 
 def property_unowned(board:list[dict],position:int):
@@ -27,9 +27,9 @@ def property_unowned(board:list[dict],position:int):
     return True
 
 def owned_by_player(player_number:int,property_number:int,board:list[dict]):
-    if not property_unowned(board,property_number):
+    if property_unowned(board,property_number):
         return False
-    if not board[position]["owner"] == property_number:
+    if not board[property_number]["owner"] == player_number:
         return False
     return True
 
@@ -39,38 +39,45 @@ def pay_tax(player:dict,board:list[dict]):
     print(f'{player['name']} paid {tax}NIS in taxes.')
 
 def buy_property_handler(player:dict,board:list[dict]):
-    price = board[player['position']]['price']
+    property_dict = board[player['position']]
+    price = property_dict['price']
+    if not has_enough_money(player['ballance'],price):
+        return None
+    
     choice = ''
     valid_choices = ['y','n']
-    property_name = board[player['position']]['name']
+    property_name = property_dict['name']
     while not in_valid_choices(choice,valid_choices):
-        choice = input(f'Buy {property_name}{price} NIS? [y/n]: ')
+        choice = input(f'Buy {property_name} {price} NIS? [y/n]: ')
     
     if choice == 'y':
         player['ballance'] -= price
+        property_dict['owner'] = player['player_number']
         print(f'{player['name']} bought {property_name}')
     
 def pay_rent(renter:dict,owner:dict,rent:int|float):
     renter['ballance'] -= rent
     owner['ballance'] += rent
-    print(f'{renter} paid {owner} {sum} NIS in rent.')
+    print(f'{renter['name']} paid {owner['name']} {rent} NIS in rent.')
 
 def bankrupt_player(bankrupt_player:dict,player_list:list[dict]):
-    for player in player_list:
+    for player_id,player in enumerate(player_list):
         if player['player_number'] == bankrupt_player['player_number']:
-            player_list.pop(player)
+            player_list.pop(player_id)
             break
     return bankrupt_player
 
 def handle_landing(player:dict, board:dict[list],player_list:list[dict],new_location_id:int):
     new_location = get_location_by_location_id(new_location_id,board)
-    passed_start_handler(player,new_location_id)
     new_location_type = new_location["type"]
-    move_player(player,new_location)
+    passed_start_handler(player,new_location_id)
+    move_player(player,new_location_id)
     player_number = player['player_number']
     if new_location_type == 'parking':
         return None
     if new_location_type == 'tax':
+        if not has_enough_money(player['ballance'],board[new_location_id]['amount']):
+            bankrupt_player(player,player_list)
         pay_tax(player,board)
         return None
     if new_location_type == 'property':
@@ -81,8 +88,8 @@ def handle_landing(player:dict, board:dict[list],player_list:list[dict],new_loca
             return None
         rent = new_location['rent']
         property_owner_number = new_location['owner']
-        owner = get_player_by_player_number(property_owner_number)
-        if not has_enough_money(player,rent):
+        owner = get_player_by_player_number(property_owner_number,player_list)
+        if not has_enough_money(player['ballance'],rent):
             bankrupt_player(player,player_list)
             return None
         pay_rent(player,owner,rent)

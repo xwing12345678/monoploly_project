@@ -4,17 +4,17 @@ def prompt_enter(player):
     print(f"{player['name']}'s turn | Balance: {player['ballance']} NIS")
     catch = input('Press Enter to roll')
 
-def roll_dice(board)->int:
+def roll_dice()->list[int]:
     die1 = randint(1,6)
     die2 = randint(1,6)
     total = die1+die2
-    print(f'Dice: {die1} + {die2} = {total} | Landed on: {board["name"]}')
-    return total
+    return [die1,die2,total]
 
-def get_new_position(player_position:int,roll:int):
+def get_new_position(player_position:int,roll:int)->int:
     position_total = player_position+roll
-    if position_total>24:
+    if position_total>=24:
         position_total -=24
+    new_position = position_total
     return new_position
 
 def display_balances(player_list:list[dict]):
@@ -22,7 +22,7 @@ def display_balances(player_list:list[dict]):
     for player in player_list:
         ballance = player['ballance']
         name = player['name']
-        balances + f'{name} {ballance} NIS |' 
+        balances += f'{name} {ballance} NIS |' 
     print(balances)
     
 def switch_player(player_list:list,current_player:dict)->current_player:
@@ -39,10 +39,12 @@ def switch_player(player_list:list,current_player:dict)->current_player:
 
 def play_turn(current_player:dict,board:list[dict],player_list:list[dict]):
     prompt_enter(current_player)
-    roll = roll_dice(board)
-    player_position = player['position']
-    new_position = get_new_position(player_position,roll)
-    handle_landing(current_player,board,player_list)
+    rolls = roll_dice()
+    die1,die2,total = rolls[0],rolls[1],rolls[2]
+    player_position = current_player['position']
+    new_position = get_new_position(player_position,total)
+    print(f'Dice: {die1} + {die2} = {total} | Landed on: {board[new_position]['name']}')
+    handle_landing(current_player,board,player_list,new_position)
     display_balances(player_list)
     return None
 

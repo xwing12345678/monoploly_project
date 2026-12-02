@@ -8,9 +8,9 @@ def play_game(board:list[dict]):
     player_list = [player1,player2]
     current_player = player_list[0]
     print('=== Monopoly ===')
-    while player_list>1:
+    while len(player_list)>1:
         play_turn(current_player,board,player_list)
-        if player_list<=1:
+        if len(player_list)<=1:
             print(f'{player_list[0]['name']} won!' )
             break
         current_player = switch_player(player_list,current_player)
